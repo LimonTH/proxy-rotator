@@ -1,0 +1,39 @@
+# Binaries
+proxy-rotator
+proxy-rotator.exe
+proxy-rotator-linux-*
+proxy-rotator-win-*
+proxy-rotator-mac-*
+proxy-rotator-darwin
+
+# Build output
+build/
+
+# Runtime files
+final_config.json
+test_*.json
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment
+.env
+.envrc
+
+# Config override (user-specific)
+config.local.toml
+
+# Logs
+*.log
+
+# Temp write test
+.write_test

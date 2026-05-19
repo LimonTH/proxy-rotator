@@ -1,0 +1,38 @@
+[Unit]
+Description=proxy-rotator — smart proxy rotator with latency-based selection
+Documentation=https://github.com/LimonTH/proxy-rotator
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+
+# Path to the binary (change if different)
+ExecStart=/usr/local/bin/proxy-rotator \
+    --config /etc/proxy-rotator/config.toml \
+    --log-level INFO
+
+# Graceful shutdown
+KillSignal=SIGTERM
+TimeoutStopSec=10
+Restart=on-failure
+RestartSec=10
+
+# Security hardening
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=full
+CapabilityBoundingSet=CAP_NET_BIND_SERVICE
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+
+# Resource limits
+LimitNOFILE=65536
+LimitNPROC=256
+
+# Output goes to journald (systemd captures stderr)
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

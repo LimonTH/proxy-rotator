@@ -1,0 +1,39 @@
+# =============================================================================
+# proxy-rotator configuration
+# =============================================================================
+
+[source]
+url = "https://gitverse.ru/api/repos/LimonTH/configs_SIS/raw/branch/master/global_singbox.json"
+sing_box_binary = "sing-box"
+
+[ports]
+socks = 2080
+http = 2081
+test_base = 7000
+
+[limits]
+max_workers = 15
+max_latency_ms = 500
+reserve_limit = 10
+
+[intervals]
+health_check = "15s"
+proxy_test_timeout = "20s"
+http_timeout = "10s"
+
+[checks]
+min_body_size = 500
+check_gemini = true
+gemini_url = "https://gemini.google.com/?hl=en"
+
+[[checks.urls]]
+url = "https://www.google.com"
+keyword = "google"
+
+[[checks.urls]]
+url = "https://www.google.com/search?q=test"
+keyword = "test"
+
+[[checks.urls]]
+url = "https://www.cloudflare.com"
+keyword = "cloudflare"
